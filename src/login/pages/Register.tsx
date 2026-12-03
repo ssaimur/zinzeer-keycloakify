@@ -62,6 +62,8 @@ export default function Register(props: PageProps<Extract<KcContext, { pageId: "
     }, []);
 
     const attrs = profile.attributesByName;
+    const initialUsername = attrs?.username?.value ?? kcContext.username ?? "";
+    const isUsernameReadOnly = Boolean(attrs?.username?.readOnly || kcContext.isPhoneVerified || kcContext.username);
     const fieldError = (name: string) => (messagesPerField.existsError(name) ? messagesPerField.get(name) : undefined);
 
     return (
@@ -71,7 +73,22 @@ export default function Register(props: PageProps<Extract<KcContext, { pageId: "
             doUseDefaultCss={doUseDefaultCss}
             classes={classes}
             headerNode={messageHeader !== undefined ? advancedMsg(messageHeader) : msg("registerTitle")}
-            displayMessage={messagesPerField.exists("global")}
+            displayMessage={
+                messagesPerField.exists("global") ||
+                (kcContext.message !== undefined &&
+                    !messagesPerField.existsError(
+                        "firstName",
+                        "lastName",
+                        "username",
+                        "email",
+                        "gender",
+                        "bloodGroup",
+                        "lastBloodDonation",
+                        "password",
+                        "password-confirm",
+                        "termsAccepted"
+                    ))
+            }
             displayInfo
             infoNode={
                 <AuthFooterLink
@@ -111,7 +128,8 @@ export default function Register(props: PageProps<Extract<KcContext, { pageId: "
                     label={msg("mobileNumberTitleLabel")}
                     leftIcon={<PhoneIcon />}
                     placeholder={msgStr("mobileNumberPlaceholder")}
-                    defaultValue={attrs?.username?.value ?? ""}
+                    defaultValue={initialUsername}
+                    readOnly={isUsernameReadOnly}
                     autoComplete="username"
                     error={fieldError("username")}
                 />

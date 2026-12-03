@@ -20,14 +20,38 @@ const kcContextExtensionPerPage: KcContextExtensionPerPage = {
             registrationAllowed: true
         }
     },
+    "phone-form.ftl": {
+        flowType: "register",
+        phoneNumber: "",
+        url: {
+            registrationUrl: "#"
+        },
+        realm: {
+            registrationAllowed: true
+        }
+    },
+    "otp-form.ftl": {
+        flowType: "register",
+        phoneNumber: "+880*****7390",
+        resendCooldownSeconds: 30,
+        changeNumberUrl: "#",
+        url: {
+            registrationUrl: "#"
+        },
+        realm: {
+            registrationAllowed: true
+        }
+    },
+    "register.ftl": {},
     "verify-account-otp.ftl": {
         phoneNumber: "+880*****7390",
-        resendCooldownSeconds: 15,
+        resendCooldownSeconds: 30,
         changeNumberUrl: "#"
     },
     "reset-password-otp.ftl": {
         phoneNumber: "+880*****7390",
-        resendCooldownSeconds: 15,
+        resendCooldownSeconds: 30,
+        changeNumberUrl: "#",
         url: {
             registrationUrl: "#"
         },

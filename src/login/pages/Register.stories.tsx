@@ -16,6 +16,17 @@ export const Default: Story = {
     render: () => <KcPageStory />
 };
 
+export const WithVerifiedPhone: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                username: "01512345678",
+                isPhoneVerified: true
+            }}
+        />
+    )
+};
+
 export const WithValidationErrors: Story = {
     render: () => (
         <KcPageStory

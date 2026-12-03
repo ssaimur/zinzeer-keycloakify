@@ -15,6 +15,8 @@ const Info = lazy(() => import("./pages/Info"));
 const LoginOtp = lazy(() => import("./pages/LoginOtp"));
 const VerifyAccountOtp = lazy(() => import("./pages/VerifyAccountOtp"));
 const ResetPasswordOtp = lazy(() => import("./pages/ResetPasswordOtp"));
+const PhoneForm = lazy(() => import("./pages/PhoneForm"));
+const OtpForm = lazy(() => import("./pages/OtpForm"));
 const UserProfileFormFields = lazy(
     () => import("keycloakify/login/UserProfileFormFields")
 );
@@ -103,6 +105,26 @@ export default function KcPage(props: { kcContext: KcContext }) {
                     case "reset-password-otp.ftl":
                         return (
                             <ResetPasswordOtp
+                                kcContext={kcContext}
+                                i18n={i18n}
+                                classes={classes}
+                                Template={Template}
+                                doUseDefaultCss={false}
+                            />
+                        );
+                    case "phone-form.ftl":
+                        return (
+                            <PhoneForm
+                                kcContext={kcContext}
+                                i18n={i18n}
+                                classes={classes}
+                                Template={Template}
+                                doUseDefaultCss={false}
+                            />
+                        );
+                    case "otp-form.ftl":
+                        return (
+                            <OtpForm
                                 kcContext={kcContext}
                                 i18n={i18n}
                                 classes={classes}

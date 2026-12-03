@@ -17,7 +17,7 @@ export const WithCountdown: Story = {
         <KcPageStory
             kcContext={{
                 phoneNumber: "+880*****7390",
-                resendCooldownSeconds: 15
+                resendCooldownSeconds: 30
             }}
         />
     )

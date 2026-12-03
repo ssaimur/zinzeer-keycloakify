@@ -21,6 +21,32 @@ export type KcContextExtensionPerPage = {
             registrationAllowed?: boolean;
         };
     };
+    "phone-form.ftl": {
+        flowType?: "register" | "reset-password";
+        phoneNumber?: string;
+        url?: {
+            registrationUrl?: string;
+        };
+        realm?: {
+            registrationAllowed?: boolean;
+        };
+    };
+    "otp-form.ftl": {
+        flowType?: "register" | "reset-password";
+        phoneNumber?: string;
+        resendCooldownSeconds?: number;
+        changeNumberUrl?: string;
+        url?: {
+            registrationUrl?: string;
+        };
+        realm?: {
+            registrationAllowed?: boolean;
+        };
+    };
+    "register.ftl": {
+        username?: string;
+        isPhoneVerified?: boolean;
+    };
     "verify-account-otp.ftl": {
         phoneNumber?: string;
         resendCooldownSeconds?: number;
@@ -29,6 +55,7 @@ export type KcContextExtensionPerPage = {
     "reset-password-otp.ftl": {
         phoneNumber?: string;
         resendCooldownSeconds?: number;
+        changeNumberUrl?: string;
         url?: {
             registrationUrl?: string;
         };

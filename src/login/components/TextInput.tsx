@@ -22,6 +22,7 @@ export function TextInput({
     ...props
 }: TextInputProps) {
     const hasError = Boolean(error);
+    const isReadOnly = Boolean(props.readOnly);
     const resolvedErrorId = errorId ?? (id ? `${id}-error` : undefined);
 
     return (
@@ -30,10 +31,14 @@ export function TextInput({
                 {label}
             </label>
             <div
-                className={`h-[48px] rounded-full border px-4 flex items-center gap-3 bg-white transition-colors ${
+                className={`h-[48px] rounded-full border px-4 flex items-center gap-3 transition-colors ${
+                    isReadOnly ? "bg-[#F5F7FA]" : "bg-white"
+                } ${
                     hasError
                         ? "border-red-600 focus-within:border-red-600 focus-within:ring-1 focus-within:ring-red-600"
-                        : "border-[#B8BCC2] focus-within:border-[#221E1F] focus-within:ring-1 focus-within:ring-[#221E1F]"
+                        : isReadOnly
+                          ? "border-[#D4D8DF]"
+                          : "border-[#B8BCC2] focus-within:border-[#221E1F] focus-within:ring-1 focus-within:ring-[#221E1F]"
                 }`}
             >
                 {leftIcon && <span className="text-[#9CA3AF] shrink-0 flex items-center">{leftIcon}</span>}
@@ -41,7 +46,9 @@ export function TextInput({
                     id={id}
                     aria-invalid={hasError || undefined}
                     aria-describedby={hasError && resolvedErrorId ? resolvedErrorId : undefined}
-                    className={`w-full bg-transparent text-[14px] text-[#221E1F] placeholder:text-[#9CA3AF] outline-none ${className}`}
+                    className={`w-full bg-transparent text-[14px] placeholder:text-[#9CA3AF] outline-none ${
+                        isReadOnly ? "text-[#6B7078] cursor-not-allowed" : "text-[#221E1F]"
+                    } ${className}`}
                     {...props}
                 />
                 {rightAdornment && <span className="shrink-0 flex items-center">{rightAdornment}</span>}

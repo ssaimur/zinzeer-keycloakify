@@ -18,7 +18,7 @@ function formatSeconds(totalSeconds: number): string {
 }
 
 export function ResendCodeTimer({
-    initialSeconds = 15,
+    initialSeconds = 30,
     resendInLabel,
     resendLabel,
     onResend,
@@ -44,7 +44,9 @@ export function ResendCodeTimer({
     }, [secondsLeft]);
 
     const handleClick = () => {
-        setSecondsLeft(Math.max(0, initialSeconds));
+        if (buttonType === "button") {
+            setSecondsLeft(Math.max(0, initialSeconds));
+        }
         onResend?.();
     };
 
@@ -60,6 +62,7 @@ export function ResendCodeTimer({
                     type={buttonType}
                     name={buttonName}
                     value={buttonValue}
+                    formNoValidate={buttonType === "submit" ? true : undefined}
                     onClick={handleClick}
                     className="text-[12.5px] font-semibold text-[#221E1F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#221E1F] rounded"
                 >

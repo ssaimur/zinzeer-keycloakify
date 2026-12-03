@@ -46,8 +46,12 @@ const { useI18n, ofTypeI18n } = i18nBuilder
 
             // OTP Verification
             verifyAccountTitle: "Verify your account",
+            phoneVerificationTitle: "Verify your mobile number",
+            sendVerificationCode: "Send Verification Code",
+            phoneInvalidFormat: "Please enter a valid 11-digit mobile number starting with 01.",
             enterOtpLabel: "Enter OTP",
             enterCodeSentTo: "Enter the code sent to",
+            enterCodeSentFallback: "Enter the 6-digit code sent to your mobile number",
             resendCodeIn: "Resend code in",
             resendCode: "Resend code",
             doVerify: "Verify",

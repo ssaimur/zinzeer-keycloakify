@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent, type KeyboardEvent } from "react";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
@@ -12,11 +12,40 @@ export default function ResetPasswordOtp(
     const { url, realm, messagesPerField, phoneNumber, resendCooldownSeconds } = kcContext;
     const { msg } = i18n;
 
+    const [otpCode, setOtpCode] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const isOtpComplete = otpCode.length === 6;
     const hasOtpError = messagesPerField.existsError("otp", "totp");
     const otpError = hasOtpError ? messagesPerField.getFirstError("otp", "totp") : undefined;
     const registrationAllowed = realm?.registrationAllowed !== false && Boolean(url.registrationUrl);
+    const trimmedPhone = phoneNumber?.trim();
+    const otpSubtitle = trimmedPhone ? (
+        <>
+            {msg("enterCodeSentTo")} {trimmedPhone}
+        </>
+    ) : (
+        msg("enterCodeSentFallback")
+    );
+
+    const handleFormKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
+        if (event.key === "Enter" && (event.target as HTMLElement | null)?.tagName === "INPUT") {
+            event.preventDefault();
+            if (isOtpComplete && !isSubmitting) {
+                const primaryBtn = event.currentTarget.querySelector<HTMLButtonElement>("button[data-primary-submit='true']");
+                primaryBtn?.click();
+            }
+        }
+    };
+
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+        const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+        if (submitter?.name !== "resendAction" && !isOtpComplete) {
+            event.preventDefault();
+            return;
+        }
+        setIsSubmitting(true);
+    };
 
     return (
         <Template
@@ -41,34 +70,37 @@ export default function ResetPasswordOtp(
                 id="kc-reset-password-otp-form"
                 action={url.loginAction}
                 method="post"
-                onSubmit={() => {
-                    setIsSubmitting(true);
-                    return true;
-                }}
+                onKeyDown={handleFormKeyDown}
+                onSubmit={handleSubmit}
             >
                 <OtpInput
                     id="otp"
                     name="otp"
                     label={msg("enterOtpLabel")}
-                    subtitle={
-                        <>
-                            {msg("enterCodeSentTo")} {phoneNumber ?? ""}
-                        </>
-                    }
+                    subtitle={otpSubtitle}
+                    value={otpCode}
+                    onChange={setOtpCode}
                     autoFocus
                     error={otpError}
                 />
 
                 <ResendCodeTimer
-                    initialSeconds={resendCooldownSeconds ?? 15}
+                    initialSeconds={resendCooldownSeconds ?? 30}
                     resendInLabel={msg("resendCodeIn")}
                     resendLabel={msg("resendCode")}
                     buttonType="submit"
-                    buttonName="resend"
+                    buttonName="resendAction"
                     buttonValue="true"
                 />
 
-                <Button type="submit" name="submit" id="kc-reset-password-otp" variant="primary" disabled={isSubmitting}>
+                <Button
+                    type="submit"
+                    name="submit"
+                    id="kc-reset-password-otp"
+                    data-primary-submit="true"
+                    variant="primary"
+                    disabled={isSubmitting || !isOtpComplete}
+                >
                     {msg("doResetPassword")}
                 </Button>
             </form>

@@ -47,9 +47,13 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     const backUrl =
         kcContext.pageId === "login.ftl"
             ? client?.baseUrl
-            : kcContext.pageId === "verify-account-otp.ftl"
-              ? kcContext.changeNumberUrl ?? url.loginUrl ?? client?.baseUrl
-              : client?.baseUrl ?? url.loginUrl;
+            : kcContext.pageId === "otp-form.ftl" ||
+                kcContext.pageId === "verify-account-otp.ftl" ||
+                kcContext.pageId === "reset-password-otp.ftl"
+              ? kcContext.changeNumberUrl ?? url.loginRestartFlowUrl ?? url.loginUrl ?? client?.baseUrl
+              : kcContext.pageId === "phone-form.ftl"
+                ? url.loginUrl ?? client?.baseUrl
+                : client?.baseUrl ?? url.loginUrl;
 
     const showUsernameHeader = Boolean(auth !== undefined && auth.showUsername && !auth.showResetCredentials);
     const hasHeaderBlock = showUsernameHeader || headerNode !== null && headerNode !== undefined || displayRequiredFields;
