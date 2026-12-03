@@ -1,0 +1,44 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { createKcPageStory } from "../KcPageStory";
+
+const { KcPageStory } = createKcPageStory({ pageId: "login-reset-password.ftl" });
+
+const meta = {
+    title: "login/login-reset-password.ftl",
+    component: KcPageStory
+} satisfies Meta<typeof KcPageStory>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                realm: {
+                    registrationAllowed: true
+                },
+                url: {
+                    registrationUrl: "#"
+                }
+            }}
+        />
+    )
+};
+
+export const WithInvalidMobileNumber: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                auth: {
+                    attemptedUsername: "+8801700000000"
+                },
+                messagesPerField: {
+                    existsError: (fieldName: string) => fieldName === "username",
+                    get: (fieldName: string) => (fieldName === "username" ? "No account found with this mobile number." : "")
+                }
+            }}
+        />
+    )
+};

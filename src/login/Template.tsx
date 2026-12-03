@@ -5,6 +5,7 @@ import { useInitialize } from "keycloakify/login/Template.useInitialize";
 import type { I18n } from "./i18n";
 import type { KcContext } from "./KcContext";
 import { ZinzeerLogo } from "./components/ZinzeerLogo";
+import { ArrowLeftIcon, ChevronDownIcon } from "./components/Icons";
 
 const ALERT_STYLES = {
     error: "border-red-200 bg-red-50 text-red-700",
@@ -43,7 +44,15 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
         return null;
     }
 
-    const backUrl = client?.baseUrl;
+    const backUrl =
+        kcContext.pageId === "login.ftl"
+            ? client?.baseUrl
+            : kcContext.pageId === "verify-account-otp.ftl"
+              ? kcContext.changeNumberUrl ?? url.loginUrl ?? client?.baseUrl
+              : client?.baseUrl ?? url.loginUrl;
+
+    const showUsernameHeader = Boolean(auth !== undefined && auth.showUsername && !auth.showResetCredentials);
+    const hasHeaderBlock = showUsernameHeader || headerNode !== null && headerNode !== undefined || displayRequiredFields;
 
     return (
         <div className="min-h-screen w-full bg-[#EDF1F5] text-[#221E1F] flex flex-col items-center px-5 py-6 sm:py-10">
@@ -56,20 +65,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                             aria-label={msgStr("backToApplication")}
                             className="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-[#221E1F] hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#221E1F]"
                         >
-                            <svg
-                                width="22"
-                                height="22"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.9"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path d="M19 12H5" />
-                                <path d="M12 19l-7-7 7-7" />
-                            </svg>
+                            <ArrowLeftIcon />
                         </a>
                     )}
                 </div>
@@ -87,19 +83,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#D4D8DF] text-xs font-medium text-[#221E1F] transition-colors cursor-pointer"
                         >
                             <span>{currentLanguage.label}</span>
-                            <svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                            >
-                                <path d="m6 9 6 6 6-6" />
-                            </svg>
+                            <ChevronDownIcon className="w-3 h-3" />
                         </button>
                         {isLocaleMenuOpen && (
                             <ul
@@ -137,33 +121,38 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
             {/* Main Card */}
             <main className="w-full max-w-[400px] bg-white rounded-[24px] px-6 py-8 sm:px-8 sm:py-9 shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
-                <div className="mb-7">
-                    {!(auth !== undefined && auth.showUsername && !auth.showResetCredentials) ? (
-                        <h1 id="kc-page-title" className="text-[22px] font-semibold text-[#221E1F] text-center tracking-[-0.01em]">
-                            {headerNode}
-                        </h1>
-                    ) : (
-                        <div id="kc-username" className="flex items-center justify-center gap-2 text-sm text-[#6B7078]">
-                            <span id="kc-attempted-username" className="font-medium text-[#221E1F]">
-                                {auth.attemptedUsername}
-                            </span>
-                            <a
-                                id="reset-login"
-                                href={url.loginRestartFlowUrl}
-                                aria-label={msgStr("restartLoginTooltip")}
-                                title={msgStr("restartLoginTooltip")}
-                                className="text-[#6B7078] hover:text-[#221E1F] underline text-xs"
-                            >
-                                {msg("restartLoginTooltip")}
-                            </a>
-                        </div>
-                    )}
-                    {displayRequiredFields && (
-                        <p className="mt-2 text-center text-xs text-[#6B7078]">
-                            <span className="text-red-600">*</span> {msg("requiredFields")}
-                        </p>
-                    )}
-                </div>
+                {hasHeaderBlock && (
+                    <div className="mb-7">
+                        {!showUsernameHeader ? (
+                            headerNode !== null &&
+                            headerNode !== undefined && (
+                                <h1 id="kc-page-title" className="text-[22px] font-semibold text-[#221E1F] text-center tracking-[-0.01em]">
+                                    {headerNode}
+                                </h1>
+                            )
+                        ) : (
+                            <div id="kc-username" className="flex items-center justify-center gap-2 text-sm text-[#6B7078]">
+                                <span id="kc-attempted-username" className="font-medium text-[#221E1F]">
+                                    {auth?.attemptedUsername}
+                                </span>
+                                <a
+                                    id="reset-login"
+                                    href={url.loginRestartFlowUrl}
+                                    aria-label={msgStr("restartLoginTooltip")}
+                                    title={msgStr("restartLoginTooltip")}
+                                    className="text-[#6B7078] hover:text-[#221E1F] underline text-xs"
+                                >
+                                    {msg("restartLoginTooltip")}
+                                </a>
+                            </div>
+                        )}
+                        {displayRequiredFields && (
+                            <p className="mt-2 text-center text-xs text-[#6B7078]">
+                                <span className="text-red-600">*</span> {msg("requiredFields")}
+                            </p>
+                        )}
+                    </div>
+                )}
 
                 {/* Global Alert Banner */}
                 {displayMessage && message !== undefined && (message.type !== "warning" || !isAppInitiatedAction) && (

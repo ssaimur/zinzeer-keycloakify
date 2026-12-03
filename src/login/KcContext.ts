@@ -12,6 +12,30 @@ export type KcContextExtension = {
     // See: https://docs.keycloakify.dev/faq-and-help/some-values-you-need-are-missing-from-in-kccontext
 };
 
-export type KcContextExtensionPerPage = {};
+export type KcContextExtensionPerPage = {
+    "login-reset-password.ftl": {
+        url?: {
+            registrationUrl?: string;
+        };
+        realm?: {
+            registrationAllowed?: boolean;
+        };
+    };
+    "verify-account-otp.ftl": {
+        phoneNumber?: string;
+        resendCooldownSeconds?: number;
+        changeNumberUrl?: string;
+    };
+    "reset-password-otp.ftl": {
+        phoneNumber?: string;
+        resendCooldownSeconds?: number;
+        url?: {
+            registrationUrl?: string;
+        };
+        realm?: {
+            registrationAllowed?: boolean;
+        };
+    };
+};
 
 export type KcContext = ExtendKcContext<KcContextExtension, KcContextExtensionPerPage>;

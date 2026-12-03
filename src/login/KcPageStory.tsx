@@ -11,7 +11,31 @@ const kcContextExtension: KcContextExtension = {
         ...kcEnvDefaults
     }
 };
-const kcContextExtensionPerPage: KcContextExtensionPerPage = {};
+const kcContextExtensionPerPage: KcContextExtensionPerPage = {
+    "login-reset-password.ftl": {
+        url: {
+            registrationUrl: "#"
+        },
+        realm: {
+            registrationAllowed: true
+        }
+    },
+    "verify-account-otp.ftl": {
+        phoneNumber: "+880*****7390",
+        resendCooldownSeconds: 15,
+        changeNumberUrl: "#"
+    },
+    "reset-password-otp.ftl": {
+        phoneNumber: "+880*****7390",
+        resendCooldownSeconds: 15,
+        url: {
+            registrationUrl: "#"
+        },
+        realm: {
+            registrationAllowed: true
+        }
+    }
+};
 
 export const { getKcContextMock } = createGetKcContextMock({
     kcContextExtension,
